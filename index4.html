@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getter/Setter</title>
+    <script>
+        class Produto {
+            #preco; 
+
+            constructor(nome, preco) {
+                this.nome = nome;
+                this.preco = preco; 
+            }
+
+            get preco() {
+                return `R$ ${this.#preco.toFixed(2).replace('.', ',')}`;
+            }
+
+            set preco(novoPreco) {
+                if (novoPreco <= 0) {
+                    console.error("Erro: O preço deve ser um valor maior que zero.");
+                    return;
+                }
+                this.#preco = novoPreco;
+            }
+        }
+
+        const notebook = new Produto("Notebook", 3500);
+        console.log(notebook.preco); 
+
+        notebook.preco = -100; 
+        console.log(notebook.preco);
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

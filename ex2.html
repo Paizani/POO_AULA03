@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composição (Padrão "Tem-Um") </title>
+    <script>
+        class CPU {
+            iniciar() {
+                console.log("CPU: Inicializando processador...");
+            }
+        }
+        
+        class RAM {
+            carregar() {
+                console.log("RAM: Carregando memória...");
+            }
+        }
+        
+        class DiscoRigido {
+            ler() {
+                console.log("Disco Rígido: Lendo dados do sistema...");
+            }
+        }
+        
+        class Computador {
+            constructor() {
+                this.cpu = new CPU();
+                this.ram = new RAM();
+                this.disco = new DiscoRigido();
+            }
+        
+            ligar() {
+                console.log("Ligando o computador...");
+                this.cpu.iniciar();
+                this.ram.carregar();
+                this.disco.ler();
+                console.log("Computador pronto para uso!");
+            }
+        }
+        
+        const meuPC = new Computador();
+        meuPC.ligar();
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

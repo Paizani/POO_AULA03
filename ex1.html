@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polimorfismo</title>
+    <script>
+        class Veiculo {
+            mover() {
+                console.log("O veículo está se movendo...");
+            }
+        }
+        
+        class Carro extends Veiculo {
+            mover() {
+                console.log("Dirigindo na estrada...");
+            }
+        }
+        
+        class Barco extends Veiculo {
+            mover() {
+                console.log("Navegando na água...");
+            }
+        }
+        
+       
+        const frota = [new Carro(), new Barco(), new Veiculo()];
+        frota.forEach(veiculo => veiculo.mover());
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

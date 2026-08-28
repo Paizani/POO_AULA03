@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixins</title>
+    <script>
+        const Ligavel = {
+            ligar() {
+                this.ligado = true;
+                console.log(`${this.constructor.name} foi ligada.`);
+            },
+            desligar() {
+                this.ligado = false;
+                console.log(`${this.constructor.name} foi desligada.`);
+            }
+        };
+
+        class Televisao {
+            constructor() {
+                this.ligado = false;
+            }
+        }
+
+        class ArCondicionado {
+            constructor() {
+                this.ligado = false;
+            }
+        }
+
+        Object.assign(Televisao.prototype, Ligavel);
+        Object.assign(ArCondicionado.prototype, Ligavel);
+
+        const tv = new Televisao();
+        const ar = new ArCondicionado();
+
+        tv.ligar();
+        ar.ligar();
+        tv.desligar();
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>
